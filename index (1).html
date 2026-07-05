@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Azure Haven Resort — Book Your Stay</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="site-header" id="navbar">
+    <div class="header-container">
+      <a href="#home" class="logo" aria-label="Azure Haven Home">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Azure Haven</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-menu" id="navLinks">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#rooms" class="nav-link">Rooms</a></li>
+          <li><a href="#restaurant" class="nav-link">Restaurant</a></li>
+          <li><a href="#location" class="nav-link">Location</a></li>
+          <li><a href="#feedback" class="nav-link">Feedback</a></li>
+          <li><a href="#history" class="nav-link">My Bookings</a></li>
+        </ul>
+        <a href="#rooms" class="nav-cta">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-tag">Welcome to Paradise</p>
+      <h1>Experience Luxury<br><span>Beyond Imagination</span></h1>
+      <p class="hero-desc">Nestled along the pristine shores of Goa, Azure Haven Resort offers world-class comfort, exquisite dining, and unforgettable moments at competitive Indian prices.</p>
+      <div class="hero-actions">
+        <a href="#rooms" class="btn btn-primary">Explore Rooms</a>
+        <a href="#restaurant" class="btn btn-outline">View Menu</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>50+</strong><span>Luxury Rooms</span></div>
+        <div class="stat"><strong>5★</strong><span>Rated Service</span></div>
+        <div class="stat"><strong>24/7</strong><span>Concierge</span></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Rooms Catalog -->
+  <section id="rooms" class="section rooms-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Accommodations</span>
+        <h2>Our Room Collection</h2>
+        <p>Choose your perfect sanctuary. Transparent pricing in Indian Rupees — book instantly with no hidden charges.</p>
+      </div>
+      <div class="room-filters">
+        <button class="filter-btn active" data-filter="all">All Rooms</button>
+        <button class="filter-btn" data-filter="standard">Standard</button>
+        <button class="filter-btn" data-filter="deluxe">Deluxe</button>
+        <button class="filter-btn" data-filter="suite">Suites</button>
+      </div>
+      <div class="rooms-grid" id="roomsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" id="closeBookingModal" aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <h3>Book Your Room</h3>
+        <p id="selectedRoomName">—</p>
+      </div>
+      <div class="selected-room-preview" id="selectedRoomPreview"></div>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guestName">Full Name</label>
+            <input type="text" id="guestName" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="guestEmail">Email</label>
+            <input type="email" id="guestEmail" required placeholder="john@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guestPhone">Phone</label>
+            <input type="tel" id="guestPhone" required placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label for="guestCount">Guests</label>
+            <select id="guestCount" required>
+              <option value="1">1 Guest</option>
+              <option value="2" selected>2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkIn">Check-in</label>
+            <input type="date" id="checkIn" required>
+          </div>
+          <div class="form-group">
+            <label for="checkOut">Check-out</label>
+            <input type="date" id="checkOut" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="specialRequests">Special Requests</label>
+          <textarea id="specialRequests" rows="3" placeholder="Early check-in, extra pillows, etc."></textarea>
+        </div>
+        <div class="price-summary" id="priceSummary">
+          <div class="price-breakdown">
+            <span id="pricePerNight">₹0 / night</span>
+            <span id="priceNights">0 nights</span>
+          </div>
+          <span class="price-total" id="priceTotal">₹0</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal success-modal">
+      <div class="success-icon">
+        <svg viewBox="0 0 52 52">
+          <circle class="success-circle" cx="26" cy="26" r="25" fill="none"/>
+          <path class="success-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      <h3>Booking Confirmed!</h3>
+      <p>Your reservation has been successfully placed. We look forward to welcoming you.</p>
+      <div class="booking-id-card">
+        <span class="booking-id-label">Your Booking ID</span>
+        <span class="booking-id-value" id="bookingIdDisplay">—</span>
+        <button class="btn-copy" id="copyBookingId" title="Copy ID">📋 Copy</button>
+      </div>
+      <div class="success-details" id="successDetails"></div>
+      <button class="btn btn-primary" id="closeSuccessModal">Done</button>
+    </div>
+  </div>
+
+  <!-- Restaurant -->
+  <section id="restaurant" class="section restaurant-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Dining</span>
+        <h2>Azure Bistro Menu</h2>
+        <p>Savor culinary masterpieces crafted by our award-winning chefs. Open daily from 7 AM to 11 PM.</p>
+      </div>
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-menu="breakfast">Breakfast</button>
+        <button class="menu-tab" data-menu="lunch">Lunch</button>
+        <button class="menu-tab" data-menu="dinner">Dinner</button>
+        <button class="menu-tab" data-menu="drinks">Drinks</button>
+      </div>
+      <div class="menu-content" id="menuContent"></div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section class="section amenities-section">
+    <div class="container">
+      <div class="amenities-grid">
+        <div class="amenity-card">
+          <div class="amenity-icon">🏊</div>
+          <h4>Infinity Pool</h4>
+          <p>Ocean-edge pool with panoramic views</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">💆</div>
+          <h4>Spa & Wellness</h4>
+          <p>Rejuvenating treatments and yoga sessions</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">🚗</div>
+          <h4>Free Valet</h4>
+          <p>Complimentary parking and valet service</p>
+        </div>
+        <div class="amenity-card">
+          <div class="amenity-icon">📶</div>
+          <h4>High-Speed WiFi</h4>
+          <p>Free fiber internet throughout the resort</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section id="location" class="section location-section">
+    <div class="container">
+      <div class="location-grid">
+        <div class="location-info">
+          <span class="section-tag">Find Us</span>
+          <h2>Our Address</h2>
+          <div class="address-card">
+            <div class="address-item">
+              <span class="address-icon">📍</span>
+              <div>
+                <strong>Azure Haven Resort</strong>
+                <p>Baga Beach Road, Calangute<br>Goa 403516, India</p>
+              </div>
+            </div>
+            <div class="address-item">
+              <span class="address-icon">📞</span>
+              <div>
+                <strong>Reservations</strong>
+                <p>+91 832 555 0100<br>reservations@azurehaven.com</p>
+              </div>
+            </div>
+            <div class="address-item">
+              <span class="address-icon">🕐</span>
+              <div>
+                <strong>Front Desk Hours</strong>
+                <p>Open 24 hours, 7 days a week</p>
+              </div>
+            </div>
+          </div>
+          <div class="directions">
+            <h4>Getting Here</h4>
+            <ul>
+              <li>45 min from Goa International Airport (Dabolim)</li>
+              <li>Complimentary shuttle service available</li>
+              <li>5 min walk from Calangute Beach</li>
+            </ul>
+          </div>
+        </div>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.5!2d73.7622!3d15.5439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbf95c4c8c8c8c9%3A0x1234567890abcdef!2sCalangute%2C%20Goa!5e0!3m2!1sen!2sin!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Azure Haven Resort Location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section id="feedback" class="section feedback-section">
+    <div class="container">
+      <div class="feedback-grid">
+        <div class="feedback-info">
+          <span class="section-tag">Your Voice</span>
+          <h2>Share Your Feedback</h2>
+          <p>We value every guest's experience. Tell us about your stay and help us create even better memories.</p>
+          <div class="rating-display" id="ratingDisplay">
+            <span>Rate your experience:</span>
+            <div class="stars-input" id="starsInput">
+              <button type="button" class="star" data-rating="1">★</button>
+              <button type="button" class="star" data-rating="2">★</button>
+              <button type="button" class="star" data-rating="3">★</button>
+              <button type="button" class="star" data-rating="4">★</button>
+              <button type="button" class="star" data-rating="5">★</button>
+            </div>
+          </div>
+        </div>
+        <form id="feedbackForm" class="feedback-form">
+          <div class="form-group">
+            <label for="feedbackName">Your Name</label>
+            <input type="text" id="feedbackName" required placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label for="feedbackEmail">Email</label>
+            <input type="email" id="feedbackEmail" required placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label for="feedbackCategory">Category</label>
+            <select id="feedbackCategory" required>
+              <option value="">Select category</option>
+              <option value="rooms">Rooms & Accommodation</option>
+              <option value="restaurant">Restaurant & Dining</option>
+              <option value="service">Staff & Service</option>
+              <option value="amenities">Amenities & Facilities</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="feedbackMessage">Your Feedback</label>
+            <textarea id="feedbackMessage" rows="5" required placeholder="Share your experience with us..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Submit Feedback</button>
+        </form>
+      </div>
+      <div class="feedback-list" id="feedbackList">
+        <h3>Recent Guest Reviews</h3>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking History -->
+  <section id="history" class="section history-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Your Stays</span>
+        <h2>Booking History</h2>
+        <p>View and manage all your reservations at Azure Haven Resort.</p>
+      </div>
+      <div class="history-controls">
+        <input type="text" id="historySearch" placeholder="Search by name, email, or booking ID..." class="search-input">
+        <button class="btn btn-secondary btn-sm" id="clearHistory">Clear All History</button>
+      </div>
+      <div class="history-stats" id="historyStats"></div>
+      <div class="history-list" id="historyList">
+        <div class="empty-state" id="emptyHistory">
+          <div class="empty-icon">🏨</div>
+          <h4>No bookings yet</h4>
+          <p>Your reservation history will appear here after you book a room.</p>
+          <a href="#rooms" class="btn btn-primary">Book a Room</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="logo-icon">✦</span>
+            <span class="logo-text">Azure Haven</span>
+          </a>
+          <p>Where luxury meets the sea. Your paradise awaits.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#rooms">Rooms</a>
+          <a href="#restaurant">Restaurant</a>
+          <a href="#location">Location</a>
+          <a href="#feedback">Feedback</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>Baga Beach Road, Calangute, Goa</p>
+          <p>+91 832 555 0100</p>
+          <p>info@azurehaven.com</p>
+        </div>
+        <div class="footer-social">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">ig</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Azure Haven Resort. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
